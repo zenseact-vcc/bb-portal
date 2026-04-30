@@ -1,3 +1,27 @@
+# Zenseact BB-Portal
+# How to build bb-portal container 
+
+If you are on a Mac, you need to build for x86, so run:
+
+```bash
+docker run --net=host \
+  -v $(pwd):/repo -w /repo \
+  -e USE_BAZEL_VERSION='' \
+  -v ~/.docker/config.json:/home/bazel_user/.docker/config.json \
+  -it --entrypoint=bash \
+  650251721135.dkr.ecr.eu-north-1.amazonaws.com/buildbarn/bazelisk:80f4dfe3-s0000732
+```
+
+To build and push the bb-portal container, run the following. 
+Note: this will not persist the Bazel caches for that you will need to use a named volume.
+
+```bash
+bazelisk run //cmd/bb_portal:bb_portal_container_push -- \
+  --registry=zocker.cicd.autoheim.net \
+  --repository=dt/services/buildbarn/bb-portal \
+  --tag=ci-integration-$(git rev-parse --short HEAD)
+```
+
 # Buildbarn Portal
 
 Buildbarn Portal is a web service written in React and Go that can display and
